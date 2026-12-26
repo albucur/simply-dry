@@ -6,7 +6,7 @@ Live demo: https://albucur.github.io/simply-dry/
 
 ## Version
 
-v1.0.0 · Earth2Earth / Wadi Rum palette · iPhone-first installable PWA · zero dependencies.
+v1.1.0 · Earth2Earth / Wadi Rum palette · iPhone-first installable PWA · zero dependencies.
 
 ## Program facts used in the demo
 
@@ -26,7 +26,10 @@ v1.0.0 · Earth2Earth / Wadi Rum palette · iPhone-first installable PWA · zero
 - **Dispatch / Fleet Ops (the 7 Organs Control Room):** live 6-tail fleet board, incoming owner bookings with four readiness checks, Confirm Tail & Dispatch, Scheduled → Preflight → Airborne → Landed progression, and AOG / Peak-Day Recovery (Trigger AOG, Execute Fleet Interchange Swap to A6-WR5 in 90 mins at $0 extra, Deploy Capped Supplemental Lift).
 - **Family Office / EA:** synced trip card, 6-pax manifest with the UK ETA / passport expiry catch on Passenger 4, FBO and ground-car handoff, Halal VIP catering status, and Copy Trip Sheet.
 - **Program CFO / Open-Ledger Audit:** Engine & Airframe Reserve Escrow (100% Ring-Fenced), live OpCo Recovery Reserve, Fleet Occupied Ratio (72% occupied vs. 28% repositioning absorbed by OpCo), Owner YTD Monthly Billing table, and Export Open-Ledger CSV.
-- **Demo It For Me:** self-driving tour in Auto-Play (Pause / Resume, with a Speed row offering 0.75x, 1x default, and 1.25x) or Click-to-Advance, with a narrator bar above the bottom nav, amber spotlight ring, and character-by-character typing across the 6-beat, 4-role loop including the AOG interchange swap. Any tap outside the narrator bar pauses Auto-Play. The default 1x pace is deliberately relaxed: about 50 ms per typed character and about 4 seconds on each key card before advancing, so a first-time viewer can read every caption.
+- **Tap-to-drop header:** a razor-thin single-line top bar (Simply Dry logo plus a compact aircraft and role chip, for example "A6-WR3 · Owner"). Tapping the bar or chip drops down Call Ops, Tour, Demo, the active tail status, and the role switcher, then tucks back out of the way on a second tap, an outside tap, or a selection.
+- **Demo It For Me:** self-driving tour in Auto-Play (Pause / Resume, with a Speed row offering 0.75x, 1x default, and 1.25x) or Click-to-Advance, with a slim narrator bar docked at the top while the tour runs (Resume / Pause, Next, Stop, Voice, and speed), amber spotlight ring, and word-by-word typing across the 6-beat, 4-role loop including the AOG interchange swap. The prompt box scrolls into view, is highlighted in amber, and wraps onto a second line so the whole typed request stays visible, then holds briefly before it sends. Any tap outside the narrator bar pauses Auto-Play. The default 1x pace is deliberately relaxed: about 50 ms per typed character and about 4 seconds on each key card before advancing, so a first-time viewer can read every caption.
+- **Voice narration (optional):** the Voice button in the tour bar speaks the dictated prompt and each tour caption using the browser's speech synthesis, at the selected speed. It starts Muted, and turning it on from a tap unlocks audio on iPhone Safari.
+- **Toasts:** compact single-line confirmations docked at the top below the slim header, clear of the action buttons.
 - **Demo Controls:** Demo It For Me modes, Inject Eid Peak-Day Surge, Trigger AOG on Active Tail, Deploy Capped Supplemental Lift (−$65k Recovery Reserve), and Reset Demo.
 
 All roles share one reactive state stored in the browser's localStorage.
@@ -35,11 +38,11 @@ All roles share one reactive state stored in the browser's localStorage.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | App shell, top bar, view, narrator bar, role tab bar, overlays |
+| `index.html` | App shell, slim tap-to-drop top bar, view, top narrator bar, role tab bar, overlays |
 | `styles.css` | Earth2Earth design system and iPhone-first layout |
 | `app.js` | State store, prompt parser, four role views, demo controls, Demo It For Me tour |
 | `manifest.json` | PWA manifest |
-| `sw.js` | Service worker, cache `simply-dry-v1.0.0` |
+| `sw.js` | Service worker, cache `simply-dry-v1.1.0` |
 | `icon.svg` | App icon with the Simply Dry swoosh |
 | `STATUS.md`, `CHANGES.md`, `PATCH-LIST.md` | Living release docs |
 

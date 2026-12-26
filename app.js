@@ -315,10 +315,9 @@
     var p = ownerPill();
     var r = ROLES[state.role];
     var chip = $("header-chip") || document.querySelector('[data-testid="header-chip"]');
-    var parts = [p.id];
-    if (p.st !== "DWC Ready") parts.push(p.st.replace(/^DWC · /, "").replace(/^Interchange · /, ""));
-    parts.push(r.short);
-    $("chipText").textContent = parts.join(" · ");
+    // Compact aircraft + role chip; the live tail status stays on the dot and in the drop panel.
+    $("chipText").textContent = p.id + " · " + r.short;
+    chip.setAttribute("aria-label", "Open controls and role switcher. " + p.id + " " + p.st + ", " + r.label);
     chip.className = "statuschip tailpill " + p.cls + (ui.drop ? " open" : "");
     chip.id = "tailPill";
     chip.setAttribute("data-testid", "header-chip");
@@ -370,7 +369,7 @@
   }
   function commandBar() {
     return '<form class="cmd' + (ui.listening ? " listening" : "") + '" id="cmdForm" data-testid="cmd-form" autocomplete="off">' +
-      '<div class="cmdtext"><span class="cmdlabel">Ask Simply Dry</span><input id="cmdInput" data-testid="cmd-input" type="text" enterkeyhint="send" placeholder="Book, check peak lift, or statement…" value="' + esc(state.draft) + '" aria-label="Type your request"></div>' +
+      '<div class="cmdtext"><span class="cmdlabel">Ask Simply Dry</span><textarea id="cmdInput" data-testid="cmd-input" rows="1" enterkeyhint="send" placeholder="Book, check peak lift, or statement…" aria-label="Type your request">' + esc(state.draft) + '</textarea></div>' +
       '<button type="submit" class="cmdgo' + (state.draft ? " show" : "") + '" id="cmdGo" data-testid="cmd-go" aria-label="Send request">' + ICON.send + "</button>" +
       '<button type="button" class="mic' + (ui.listening ? " listening" : "") + '" data-action="voice" data-testid="mic-btn" aria-label="Speak your request">' + ICON.mic + "</button>" +
       "</form>" +
@@ -663,6 +662,13 @@
     renderNarrator();
     save();
     if (tour.active && tour.spotSel) spot(tour.spotSel, true);
+    fitCmd();
+  }
+  function fitCmd() {
+    var inp = $("cmdInput");
+    if (!inp || inp.tagName !== "TEXTAREA") return;
+    inp.style.height = "auto";
+    inp.style.height = Math.max(44, inp.scrollHeight) + "px";
   }
 
   /* ---------- Overlays ---------- */
@@ -779,8 +785,12 @@
       state.draft = e.target.value;
       var go = $("cmdGo");
       if (go) go.classList.toggle("show", !!state.draft);
+      fitCmd();
       save();
     }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.id === "cmdInput" && e.key === "Enter" && !e.shiftKey) { e.preventDefault(); runPrompt(e.target.value); }
   });
 
   function startVoice() {
@@ -840,7 +850,7 @@
         var inp = $("cmdInput");
         if (inp) {
           inp.value = v;
-          inp.scrollLeft = inp.scrollWidth;
+          fitCmd();
           var go = $("cmdGo");
           if (go) go.classList.toggle("show", !!v);
         }

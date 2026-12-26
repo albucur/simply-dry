@@ -16,3 +16,8 @@
 ## Fixed before v1.0.0 publish
 
 - Demo It For Me Auto-Play ran too fast for a first-time viewer. Default 1x pacing slowed, and speed choices are now 0.75x, 1x, and 1.25x.
+
+## Fixed during v1.1.0 QA
+
+- Header chip truncated longer tail statuses (for example "A6-WR3 · Locked · Dis..."). The chip now shows the aircraft and role only, and the live tail status stays on the chip dot and in the drop panel.
+- Tour typing scrolled the prompt sideways, cutting the start of the request mid-word. The prompt box now wraps onto a second line so the full typed request stays visible.
