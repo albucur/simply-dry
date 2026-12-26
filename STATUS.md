@@ -1,8 +1,9 @@
 # Simply Dry Status
 
 - **Current version:** v1.0.0
-- **State:** Built and QA passed locally · not yet published
-- **Live URL (planned):** https://albucur.github.io/simply-dry/
+- **State:** Published
+- **Live URL:** https://albucur.github.io/simply-dry/
+- **Repository:** https://github.com/albucur/simply-dry
 - **Visual direction:** Earth2Earth / Wadi Rum
 
 ## v1.0.0 scope
@@ -16,11 +17,12 @@
 | Program CFO reserves, occupied ratio, billing table, CSV export | Done |
 | Demo Controls drawer | Done |
 | Demo It For Me tour, Auto-Play and Click-to-Advance | Done |
+| Tour pacing polish: slower default 1x, speeds 0.75x / 1x / 1.25x | Done |
 | PWA service worker cache `simply-dry-v1.0.0` | Done |
-| GitHub Pages publish | Pending approval |
+| GitHub Pages publish | Published |
 
 ## QA gate
 
-- Automated Playwright suite: 118 of 118 checks passed locally.
+- Automated Playwright suite: 128 of 128 checks passed locally, including the 0.75x / 1x / 1.25x speed controls, typing pace, and key-card dwell.
 - Zero em dashes across all files.
 - Visual QA contact sheet reviewed: 6 iPhone 390 × 844 screens.
