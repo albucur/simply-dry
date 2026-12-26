@@ -255,3 +255,7 @@ h3.sub{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.25;
 .card{padding:14px}
 .checks{gap:6px}
 .check{padding:8px 10px}
+
+.nspeed{display:flex;gap:6px;margin-top:6px;align-items:center}
+.nspeedlabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:2px}
+.nbtn.spd{flex:1;font-variant-numeric:tabular-nums}

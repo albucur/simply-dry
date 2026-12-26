@@ -808,9 +808,9 @@
           if (go) go.classList.toggle("show", !!state.draft);
         }
         if (i >= text.length) return resolve();
-        tour.typing = setTimeout(tick, 26 / (tour.speed || 1));
+        tour.typing = setTimeout(tick, 50 / (tour.speed || 1));
       }
-      tour.typing = setTimeout(tick, 180 / (tour.speed || 1));
+      tour.typing = setTimeout(tick, 320 / (tour.speed || 1));
     });
   }
 
@@ -831,7 +831,7 @@
       run: async function () {
         state.role = "owner"; render(true);
         spot('[data-testid="confirm-lock"]');
-        await tourDelay(1100);
+        await tourDelay(1800);
         if (!tour.active) return;
         if (!(state.london && state.london.confirmed)) confirmLondon();
         render(true);
@@ -844,7 +844,7 @@
         if (!(state.london && state.london.confirmed)) confirmLondon();
         state.role = "dispatch"; ui.overlay = null; render();
         spot('[data-testid="role-switcher"]');
-        await tourDelay(700);
+        await tourDelay(1150);
         var b = state.london;
         var keys = ["tail", "crew", "slots", "range"];
         for (var i = 0; i < keys.length; i++) {
@@ -852,24 +852,24 @@
           b.checks[keys[i]] = true;
           render(true);
           spot('[data-testid="ready-' + keys[i] + '"]');
-          await tourDelay(420);
+          await tourDelay(700);
         }
         spot('[data-testid="confirm-dispatch"]');
-        await tourDelay(750);
+        await tourDelay(1250);
         if (!tour.active) return;
         b.dispatched = true;
         log("Dispatch confirmed tail A6-WR3 and dispatched");
         render(true);
         spot('[data-testid="dispatched-state"]');
-        await tourDelay(800);
+        await tourDelay(2100);
         if (!tour.active) return;
         if (!b.aog) { triggerAog(); render(true); }
         spot('[data-testid="trigger-aog"]');
-        await tourDelay(1000);
+        await tourDelay(1650);
         if (!tour.active) return;
         if (!b.swapped) { executeSwap(); render(true); }
         spot('[data-testid="recovery-card"]');
-        await tourDelay(1300);
+        await tourDelay(2100);
         if (!tour.active) return;
         b.phase = "airborne";
         log("Flight status Airborne · A6-WR5");
@@ -882,10 +882,10 @@
       run: async function () {
         state.role = "ea"; ui.overlay = null; render();
         spot('[data-testid="passport-warning"]');
-        await tourDelay(1500);
+        await tourDelay(2400);
         if (!tour.active) return;
         spot('[data-testid="copy-trip"]');
-        await tourDelay(700);
+        await tourDelay(1150);
         if (!tour.active) return;
         state.eaCopied = true;
         render(true);
@@ -898,10 +898,10 @@
       run: async function () {
         state.role = "cfo"; ui.overlay = null; render();
         spot('[data-testid="cfo-escrow"]');
-        await tourDelay(1300);
+        await tourDelay(2100);
         if (!tour.active) return;
         spot('[data-testid="cfo-recovery"]');
-        await tourDelay(1200);
+        await tourDelay(1950);
         if (!tour.active) return;
         spot('[data-testid="cfo-billing"]');
       }
@@ -936,10 +936,14 @@
       '<div class="nctrls">' +
       '<button class="nbtn' + (tour.mode === "auto" ? " on" : "") + '" data-action="tour-mode-auto" data-testid="tour-mode-auto">Auto</button>' +
       '<button class="nbtn' + (tour.mode === "step" ? " on" : "") + '" data-action="tour-mode-step" data-testid="tour-mode-step">Step</button>' +
-      (tour.mode === "auto" ? '<button class="nbtn" data-action="tour-pause" data-testid="tour-pause">' + pauseLabel + '</button><button class="nbtn" data-action="tour-speed" data-testid="tour-speed">' + (tour.speed === 1 ? "1x" : "1.5x") + "</button>" : "") +
+      (tour.mode === "auto" ? '<button class="nbtn" data-action="tour-pause" data-testid="tour-pause">' + pauseLabel + '</button>' : "") +
       '<button class="nbtn primary" data-action="tour-next" data-testid="tour-next">Next</button>' +
       '<button class="nbtn" data-action="tour-close" data-testid="tour-stop" aria-label="Stop tour">Stop</button>' +
-      "</div>";
+      "</div>" +
+      '<div class="nspeed" role="group" aria-label="Auto-Play speed" data-testid="tour-speed-group"><span class="nspeedlabel">Speed</span>' +
+      [0.75, 1, 1.25].map(function (sp) {
+        return '<button class="nbtn spd' + (tour.speed === sp ? " on" : "") + '" data-action="tour-speed" data-speed="' + sp + '" data-testid="tour-speed-' + String(sp).replace(".", "") + '" aria-pressed="' + (tour.speed === sp ? "true" : "false") + '">' + sp + "x</button>";
+      }).join("") + "</div>";
   }
 
   function stopTourTimers() { clearTimeout(tour.timer); tour.timer = null; }
@@ -955,7 +959,7 @@
     if (!tour.active || gen !== tour.gen) return;
     renderNarrator();
     if (tour.mode === "auto" && tour.playing) {
-      await tourDelay(1900);
+      await tourDelay(4000);
       if (!tour.active || gen !== tour.gen || !tour.playing) return;
       if (index + 1 >= BEATS.length) finishTour();
       else playBeat(index + 1);
@@ -1025,7 +1029,11 @@
     }
     renderNarrator();
   };
-  actions["tour-speed"] = function () { tour.speed = tour.speed === 1 ? 1.5 : 1; renderNarrator(); };
+  actions["tour-speed"] = function (el) {
+    var sp = parseFloat(el.dataset.speed);
+    if (sp === 0.75 || sp === 1 || sp === 1.25) tour.speed = sp;
+    renderNarrator();
+  };
   actions["tour-next"] = function () {
     if (tour.done) return;
     stopTourTimers();
