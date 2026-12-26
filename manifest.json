@@ -1,0 +1,19 @@
+{
+  "name": "Simply Dry by Wadi Rum Charters",
+  "short_name": "Simply Dry",
+  "description": "Wadi Rum Charters fractional aviation owner and fleet ops demo app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#00162C",
+  "theme_color": "#00162C",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
