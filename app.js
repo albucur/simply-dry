@@ -1,9 +1,9 @@
-/* Simply Dry v1.0.0 by Wadi Rum Charters · fractional owner and fleet ops demo app, no dependencies */
+/* Simply Dry v1.1.0 by Wadi Rum Charters · fractional owner and fleet ops demo app, no dependencies */
 (function () {
   "use strict";
 
-  var VERSION = "1.0.0";
-  var STORE_KEY = "simply-dry-state-v1.0";
+  var VERSION = "1.1.0";
+  var STORE_KEY = "simply-dry-state-v1.1";
   var RATE = 5875;
   var LONDON_HOURS = 13.6;
   var PEAK_HOURS = 11.6;
@@ -72,7 +72,7 @@
   }
 
   var state = load();
-  var ui = { overlay: null, listening: false, toastTimer: null, voiceNote: "" };
+  var ui = { drop: false, overlay: null, listening: false, toastTimer: null, voiceNote: "" };
 
   function load() {
     try {
@@ -314,10 +314,32 @@
   function renderPillrow() {
     var p = ownerPill();
     var r = ROLES[state.role];
-    $("pillrow").innerHTML =
-      '<div class="pill tailpill ' + p.cls + '" id="tailPill" data-testid="tail-pill"><span class="dot"></span><span>' + esc(p.id) + '</span><span class="sep">·</span><span class="st" data-testid="tail-status">' + esc(p.st) + '</span></div>' +
-      '<button class="pill role" data-action="open-roles" data-testid="role-switcher" aria-haspopup="dialog"><span id="roleLabel">' + esc(r.short) + '</span>' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>';
+    var chip = $("header-chip") || document.querySelector('[data-testid="header-chip"]');
+    var parts = [p.id];
+    if (p.st !== "DWC Ready") parts.push(p.st.replace(/^DWC · /, "").replace(/^Interchange · /, ""));
+    parts.push(r.short);
+    $("chipText").textContent = parts.join(" · ");
+    chip.className = "statuschip tailpill " + p.cls + (ui.drop ? " open" : "");
+    chip.id = "tailPill";
+    chip.setAttribute("data-testid", "header-chip");
+    chip.setAttribute("aria-expanded", ui.drop ? "true" : "false");
+    $("chipDot").setAttribute("data-testid", "tail-status");
+    $("chipDot").setAttribute("title", p.st);
+    chip.setAttribute("data-status", p.st);
+    var panel = $("dropPanel");
+    if (!ui.drop) { panel.hidden = true; panel.innerHTML = ""; return; }
+    panel.hidden = false;
+    panel.innerHTML =
+      '<div class="droprow">' +
+      '<button class="dropbtn ops" data-action="open-ops" data-testid="call-ops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 5.1 5.1l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Call Ops</span></button>' +
+      '<button class="dropbtn tour" data-action="tour-start-auto" data-testid="tour-btn" aria-label="Demo It For Me"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Tour</span></button>' +
+      '<button class="dropbtn" data-action="open-demo" data-testid="demo-btn" aria-label="Open Live Demo Controls">Demo</button>' +
+      "</div>" +
+      '<div class="dropstatus" data-testid="tail-pill"><span class="dot"></span><span>Active tail</span><b>' + esc(p.id) + ' · <span class="st" data-testid="drop-tail-status">' + esc(p.st) + "</span></b></div>" +
+      '<div class="droplabel">Switch Role</div>' +
+      '<div class="droproles" data-testid="role-switcher">' + ROLE_ORDER.map(function (k) {
+        return '<button class="droprole' + (state.role === k ? " on" : "") + '" data-action="set-role" data-role="' + k + '" data-testid="role-' + k + '">' + ICON[k] + "<span>" + esc(ROLES[k].short) + "</span></button>";
+      }).join("") + "</div>";
   }
 
   function renderTabbar() {
@@ -653,6 +675,13 @@
         ROLE_ORDER.map(function (k) {
           return '<button class="roleopt' + (state.role === k ? " on" : "") + '" data-action="set-role" data-role="' + k + '" data-testid="role-' + k + '"><span class="ri">' + ICON[k] + '</span><span class="rt"><b>' + esc(ROLES[k].label) + "</b><small>" + esc(ROLES[k].desc) + "</small></span></button>";
         }).join("") + "</div>";
+    } else if (ui.overlay === "ops") {
+      o.innerHTML = '<div class="sheet" role="dialog" aria-label="Call Ops" data-testid="ops-sheet"><div class="grab"></div><div class="sheethead"><h2>Call Ops</h2><button class="xbtn" data-action="close-overlay" aria-label="Close">×</button></div>' +
+        '<p class="body">Reach the Wadi Rum Charters Operations Desk, 24/7. Dispatch confirms your tail, crew, slots, and recovery lift.</p>' +
+        '<div class="rows"><div class="row"><span>Ops Desk</span><span class="rv">24/7 · DWC Operations</span></div><div class="row"><span>Assigned tail</span><span class="rv">' + esc(ownerPill().id + " · " + ownerPill().st) + '</span></div><div class="row"><span>Recovery line</span><span class="rv">Fleet interchange · A6-WR5 standby</span></div></div>' +
+        '<form id="opsForm" class="demogrid"><button type="submit" class="btn primary full" data-testid="ops-callback">Request Ops Callback</button></form>' +
+        '<p class="note" id="opsDone"></p>' +
+        '<div class="footer">Privileged and Confidential · Property of Legion Air LLC</div></div>';
     } else if (ui.overlay === "demo") {
       o.innerHTML = '<div class="sheet" role="dialog" aria-label="Demo Controls" data-testid="demo-drawer"><div class="grab"></div><div class="sheethead"><h2>Demo Controls</h2><button class="xbtn" data-action="close-overlay" aria-label="Close">×</button></div>' +
         '<p class="note" style="margin-top:0">Drive the live demo by hand. Every change syncs across all four roles.</p>' +
@@ -674,14 +703,16 @@
     t.textContent = text;
     t.hidden = false;
     clearTimeout(ui.toastTimer);
-    ui.toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+    ui.toastTimer = setTimeout(function () { t.hidden = true; }, 2000);
   }
 
   /* ---------- Actions ---------- */
   var actions = {
-    "set-role": function (el) { state.role = el.dataset.role; ui.overlay = null; render(); },
-    "open-roles": function () { ui.overlay = "roles"; renderOverlay(); },
-    "open-demo": function () { ui.overlay = "demo"; renderOverlay(); },
+    "set-role": function (el) { state.role = el.dataset.role; ui.overlay = null; ui.drop = false; render(); },
+    "open-roles": function () { ui.drop = !ui.drop; renderPillrow(); },
+    "toggle-drop": function () { ui.drop = !ui.drop; renderPillrow(); },
+    "open-ops": function () { ui.drop = false; ui.overlay = "ops"; renderPillrow(); renderOverlay(); },
+    "open-demo": function () { ui.drop = false; ui.overlay = "demo"; renderPillrow(); renderOverlay(); },
     "close-overlay": function () { ui.overlay = null; renderOverlay(); },
     "chip": function (el) { runPrompt(PROMPTS[el.dataset.key]); },
     "voice": function () { startVoice(); },
@@ -726,9 +757,11 @@
       if (tour.mode === "auto" && tour.playing) {
         tour.playing = false;
         stopTourTimers();
+        cancelSpeech();
         renderNarrator();
       }
     }
+    if (ui.drop && !e.target.closest("#dropPanel") && !e.target.closest("#slimbar")) { ui.drop = false; renderPillrow(); }
     var overlay = $("overlay");
     if (e.target === overlay) { ui.overlay = null; renderOverlay(); return; }
     var el = e.target.closest("[data-action]");
@@ -738,6 +771,7 @@
   });
 
   document.addEventListener("submit", function (e) {
+    if (e.target.id === "opsForm") { e.preventDefault(); $("opsDone").textContent = "Callback requested. Wadi Rum Ops will call you shortly."; log("Ops callback requested"); save(); return; }
     if (e.target.id === "cmdForm") { e.preventDefault(); runPrompt($("cmdInput").value); }
   });
   document.addEventListener("input", function (e) {
@@ -770,7 +804,7 @@
   }
 
   /* ---------- Demo It For Me tour ---------- */
-  var tour = { active: false, mode: "auto", playing: false, speed: 1, beat: 0, timer: null, typing: null, done: false, gen: 0, spotSel: null };
+  var tour = { active: false, mode: "auto", playing: false, speed: 1, beat: 0, timer: null, typing: null, done: false, gen: 0, spotSel: null, voice: false };
 
   function tourDelay(ms) {
     return new Promise(function (resolve) {
@@ -792,31 +826,70 @@
   }
   function typeInto(text) {
     return new Promise(function (resolve) {
-      var i = 0;
       var gen = tour.gen;
+      var words = String(text).split(" ");
+      var i = 0;
       state.draft = "";
+      var form = $("cmdForm");
+      if (form) { try { form.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { /* ignore */ } }
+      spot("#cmdForm");
       var input = $("cmdInput");
       if (input) input.value = "";
+      function show(v) {
+        state.draft = v;
+        var inp = $("cmdInput");
+        if (inp) {
+          inp.value = v;
+          inp.scrollLeft = inp.scrollWidth;
+          var go = $("cmdGo");
+          if (go) go.classList.toggle("show", !!v);
+        }
+      }
       function tick() {
         if (!tour.active || gen !== tour.gen) return resolve();
         i += 1;
-        state.draft = text.slice(0, i);
-        var inp = $("cmdInput");
-        if (inp) {
-          inp.value = state.draft;
-          var go = $("cmdGo");
-          if (go) go.classList.toggle("show", !!state.draft);
+        show(words.slice(0, i).join(" "));
+        if (i >= words.length) {
+          tour.typedDone = true;
+          speak(text);
+          // Hold so the viewer can read the finished request before it submits.
+          tour.typing = setTimeout(function () { resolve(); }, 1400 / (tour.speed || 1));
+          return;
         }
-        if (i >= text.length) return resolve();
-        tour.typing = setTimeout(tick, 50 / (tour.speed || 1));
+        tour.typing = setTimeout(tick, 340 / (tour.speed || 1));
       }
-      tour.typing = setTimeout(tick, 320 / (tour.speed || 1));
+      tour.typing = setTimeout(tick, 420 / (tour.speed || 1));
     });
+  }
+
+  /* ---------- Voice narration (Web Speech API) ---------- */
+  function speechOk() { return typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function"; }
+  function unlockSpeech() {
+    if (!speechOk()) return;
+    try {
+      var u = new window.SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* ignore */ }
+  }
+  function cancelSpeech() {
+    if (!speechOk()) return;
+    try { window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
+  }
+  function speak(text) {
+    if (!tour.voice || !speechOk() || !text) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(String(text).replace(/&amp;/g, "and"));
+      u.rate = tour.speed || 1;
+      u.lang = "en-US";
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* ignore */ }
   }
 
   var BEATS = [
     {
-      cap: "The Share Owner asks in plain English. Simply Dry types the request and returns a Mission & Interchange Brief with the winter range check and $0 ferry.",
+      cap: "Share Owner asks in plain English: a Mission Brief with the winter range check and $0 ferry.",
       run: async function () {
         state.role = "owner"; ui.overlay = null; state.answer = null; render();
         spot("#cmdForm");
@@ -827,7 +900,7 @@
       }
     },
     {
-      cap: "One tap on Confirm & Lock Tail deducts 13.6 occupied hours and posts the booking live to Dispatch, the EA, and the Program CFO.",
+      cap: "Confirm & Lock Tail deducts 13.6 hrs and posts live to Dispatch, EA, and CFO.",
       run: async function () {
         state.role = "owner"; render(true);
         spot('[data-testid="confirm-lock"]');
@@ -839,11 +912,11 @@
       }
     },
     {
-      cap: "Dispatch checks readiness and confirms tail A6-WR3. An AOG hits, the fleet interchange swaps to A6-WR5 in 90 mins at $0 extra, and the flight goes Airborne.",
+      cap: "Dispatch confirms A6-WR3. An AOG hits, interchange swaps to A6-WR5 in 90 mins at $0 extra, then Airborne.",
       run: async function () {
         if (!(state.london && state.london.confirmed)) confirmLondon();
         state.role = "dispatch"; ui.overlay = null; render();
-        spot('[data-testid="role-switcher"]');
+        spot('[data-testid="header-chip"]');
         await tourDelay(1150);
         var b = state.london;
         var keys = ["tail", "crew", "slots", "range"];
@@ -878,7 +951,7 @@
       }
     },
     {
-      cap: "The Family Office EA already has the synced trip, spots the UK ETA / passport warning on Passenger 4, and copies the trip sheet for iMessage or WhatsApp.",
+      cap: "The EA has the synced trip, flags the Passenger 4 passport warning, and copies the trip sheet.",
       run: async function () {
         state.role = "ea"; ui.overlay = null; render();
         spot('[data-testid="passport-warning"]');
@@ -894,7 +967,7 @@
       }
     },
     {
-      cap: "The Program CFO opens the Open-Ledger: ring-fenced engine and airframe escrow, $0 ferry billed to the owner, and the live OpCo Recovery Reserve.",
+      cap: "CFO Open-Ledger: ring-fenced escrow, $0 ferry billed to the owner, live Recovery Reserve.",
       run: async function () {
         state.role = "cfo"; ui.overlay = null; render();
         spot('[data-testid="cfo-escrow"]');
@@ -907,7 +980,7 @@
       }
     },
     {
-      cap: "Back with the Share Owner: a Peak Eid departure from Riyadh to Geneva tomorrow shows the 24-hr Peak Guarantee with zero surge surprise.",
+      cap: "Back with the Share Owner: Peak Eid Riyadh to Geneva shows the 24-hr Peak Guarantee.",
       run: async function () {
         state.role = "owner"; ui.overlay = null; state.answer = null; state.statementOpen = false; render();
         spot("#cmdForm");
@@ -921,10 +994,16 @@
 
   function renderNarrator() {
     var n = $("narrator");
-    if (!tour.active) { n.hidden = true; n.innerHTML = ""; return; }
+    if (!tour.active) { n.hidden = true; n.innerHTML = ""; document.getElementById("phone").classList.remove("touring"); return; }
+    document.getElementById("phone").classList.add("touring");
     n.hidden = false;
+    var voiceBtn = '<button class="nbtn voice' + (tour.voice ? " on" : "") + '" data-action="tour-voice" data-testid="tour-voice" aria-pressed="' + (tour.voice ? "true" : "false") + '" aria-label="Toggle voice narration">' + (tour.voice ? "🔊 Voice" : "🔇 Muted") + "</button>";
+    var speeds = '<div class="nspeed" role="group" aria-label="Auto-Play speed" data-testid="tour-speed-group">' +
+      [0.75, 1, 1.25].map(function (sp) {
+        return '<button class="nbtn spd' + (tour.speed === sp ? " on" : "") + '" data-action="tour-speed" data-speed="' + sp + '" data-testid="tour-speed-' + String(sp).replace(".", "") + '" aria-pressed="' + (tour.speed === sp ? "true" : "false") + '">' + sp + "x</button>";
+      }).join("") + "</div>";
     if (tour.done) {
-      n.innerHTML = '<div class="tourdone" data-testid="tour-complete">Tour Complete – Try It Yourself</div>' +
+      n.innerHTML = '<div class="nrow"><div class="tourdone" data-testid="tour-complete">Tour Complete – Try It Yourself</div></div>' +
         '<div class="nctrls"><button class="nbtn primary" data-action="tour-replay" data-testid="tour-replay">Replay</button>' +
         '<button class="nbtn" data-action="tour-close" data-testid="tour-close">Close</button></div>';
       return;
@@ -934,16 +1013,11 @@
     n.innerHTML = '<div class="nbeat" data-testid="tour-beat">Beat ' + (tour.beat + 1) + " of " + BEATS.length + (tour.mode === "step" ? " · Click-to-Advance" : " · Auto-Play") + (tour.playing || tour.mode === "step" ? "" : " · Paused") + "</div>" +
       '<div class="ncap" data-testid="tour-caption">' + esc(beat ? beat.cap : "") + "</div>" +
       '<div class="nctrls">' +
-      '<button class="nbtn' + (tour.mode === "auto" ? " on" : "") + '" data-action="tour-mode-auto" data-testid="tour-mode-auto">Auto</button>' +
-      '<button class="nbtn' + (tour.mode === "step" ? " on" : "") + '" data-action="tour-mode-step" data-testid="tour-mode-step">Step</button>' +
-      (tour.mode === "auto" ? '<button class="nbtn" data-action="tour-pause" data-testid="tour-pause">' + pauseLabel + '</button>' : "") +
+      (tour.mode === "auto" ? '<button class="nbtn" data-action="tour-pause" data-testid="tour-pause">' + pauseLabel + "</button>" : '<button class="nbtn' + (tour.mode === "step" ? " on" : "") + '" data-action="tour-mode-auto" data-testid="tour-mode-auto">Auto</button>') +
       '<button class="nbtn primary" data-action="tour-next" data-testid="tour-next">Next</button>' +
       '<button class="nbtn" data-action="tour-close" data-testid="tour-stop" aria-label="Stop tour">Stop</button>' +
-      "</div>" +
-      '<div class="nspeed" role="group" aria-label="Auto-Play speed" data-testid="tour-speed-group"><span class="nspeedlabel">Speed</span>' +
-      [0.75, 1, 1.25].map(function (sp) {
-        return '<button class="nbtn spd' + (tour.speed === sp ? " on" : "") + '" data-action="tour-speed" data-speed="' + sp + '" data-testid="tour-speed-' + String(sp).replace(".", "") + '" aria-pressed="' + (tour.speed === sp ? "true" : "false") + '">' + sp + "x</button>";
-      }).join("") + "</div>";
+      voiceBtn + speeds +
+      "</div>";
   }
 
   function stopTourTimers() { clearTimeout(tour.timer); tour.timer = null; }
@@ -954,6 +1028,7 @@
     tour.beat = index;
     tour.done = false;
     renderNarrator();
+    speak(BEATS[index].cap);
     var gen = tour.gen;
     await BEATS[index].run();
     if (!tour.active || gen !== tour.gen) return;
@@ -967,6 +1042,7 @@
   }
 
   function finishTour() {
+    cancelSpeech();
     tour.done = true;
     tour.playing = false;
     clearSpot();
@@ -985,6 +1061,7 @@
     tour.playing = tour.mode === "auto";
     tour.speed = 1;
     tour.beat = 0;
+    ui.drop = false;
     tour.done = false;
     tour.spotSel = null;
     render();
@@ -992,6 +1069,7 @@
   }
 
   function closeTour() {
+    cancelSpeech();
     stopTourTimers();
     stopTourTyping();
     tour.gen += 1;
@@ -1002,8 +1080,14 @@
     renderNarrator();
   }
 
-  actions["tour-start-auto"] = function () { startTour("auto"); };
-  actions["tour-start-step"] = function () { startTour("step"); };
+  actions["tour-start-auto"] = function () { unlockSpeech(); startTour("auto"); };
+  actions["tour-voice"] = function () {
+    tour.voice = !tour.voice;
+    if (tour.voice) { unlockSpeech(); if (!tour.done) speak(BEATS[tour.beat] ? BEATS[tour.beat].cap : ""); }
+    else cancelSpeech();
+    renderNarrator();
+  };
+  actions["tour-start-step"] = function () { unlockSpeech(); startTour("step"); };
   actions["tour-replay"] = function () { startTour(tour.mode); };
   actions["tour-close"] = function () { closeTour(); };
   actions["tour-mode-auto"] = function () {
@@ -1018,7 +1102,7 @@
   };
   actions["tour-mode-step"] = function () { tour.mode = "step"; tour.playing = false; stopTourTimers(); renderNarrator(); };
   actions["tour-pause"] = function () {
-    if (tour.playing) { tour.playing = false; stopTourTimers(); }
+    if (tour.playing) { tour.playing = false; stopTourTimers(); cancelSpeech(); }
     else {
       tour.playing = true;
       var gen = tour.gen;
@@ -1036,6 +1120,7 @@
   };
   actions["tour-next"] = function () {
     if (tour.done) return;
+    cancelSpeech();
     stopTourTimers();
     stopTourTyping();
     tour.gen += 1;

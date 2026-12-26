@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Simply Dry">
 <meta name="description" content="Simply Dry by Wadi Rum Charters. Fractional aviation owner and fleet ops demo app.">
-<title>Simply Dry by Wadi Rum Charters · v1.0.0</title>
+<title>Simply Dry by Wadi Rum Charters · v1.1.0</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -19,7 +19,7 @@
 <div class="stage">
   <div class="phone" id="phone">
     <header class="topbar">
-      <div class="brandrow">
+      <div class="slimbar" id="slimbar" data-action="toggle-drop" data-testid="slim-bar">
         <div class="brand">
           <svg class="swoosh" viewBox="186 6 316 76" aria-hidden="true" focusable="false">
   <defs>
@@ -32,23 +32,17 @@
     <path d="M 332 74 L 347 61 C 352 57, 357 56, 366 56 L 430 56 C 444 56, 454 52, 462 46 C 452 60, 440 68, 420 69 L 362 69 C 354 69, 349 71, 344 74 Z" fill="#7EC8F2"/>
   </g>
           </svg>
-          <div class="brandtext">
-            <div class="wordmark">SIMPLY<span>DRY</span></div>
-            <div class="bylabel">Wadi Rum Charters</div>
-          </div>
+          <div class="wordmark">SIMPLY<span>DRY</span></div>
         </div>
-        <div class="topactions">
-          <button class="tourbtn" data-action="tour-start-auto" data-testid="tour-btn" aria-label="Demo It For Me">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            <span>Tour</span>
-          </button>
-          <button class="demobtn" data-action="open-demo" data-testid="demo-btn" aria-label="Open Live Demo Controls">Demo</button>
-        </div>
+        <button class="statuschip" data-action="toggle-drop" data-testid="header-chip" aria-expanded="false" aria-controls="dropPanel" aria-label="Open controls and role switcher">
+          <span class="dot" id="chipDot"></span><span id="chipText" data-testid="chip-text"></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg>
+        </button>
       </div>
-      <div class="pillrow" id="pillrow"></div>
+      <div class="drop" id="dropPanel" data-testid="drop-panel" hidden></div>
     </header>
-    <main class="view" id="view" tabindex="-1"></main>
     <div class="narrator" id="narrator" data-testid="narrator" hidden></div>
+    <main class="view" id="view" tabindex="-1"></main>
     <nav class="tabbar" id="tabbar" aria-label="Roles"></nav>
     <div class="overlay" id="overlay" hidden></div>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>

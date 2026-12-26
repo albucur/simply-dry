@@ -259,3 +259,57 @@ h3.sub{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.25;
 .nspeed{display:flex;gap:6px;margin-top:6px;align-items:center}
 .nspeedlabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:2px}
 .nbtn.spd{flex:1;font-variant-numeric:tabular-nums}
+
+/* v1.1.0 · tap-to-drop single-line header */
+.topbar{padding:calc(var(--sat) + 3px) 12px 3px;position:relative;z-index:12}
+.slimbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer}
+.topbar .swoosh{width:34px;height:20px}
+.topbar .wordmark{font-size:19px}
+.statuschip{display:flex;align-items:center;gap:6px;height:44px;max-width:62%;padding:0 10px 0 11px;border-radius:22px;background:var(--card);border:1px solid var(--line);color:var(--ice);font-size:12.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:0}
+.statuschip span:not(.dot){overflow:hidden;text-overflow:ellipsis}
+.statuschip .dot{width:8px;height:8px;border-radius:50%;background:var(--greentext);box-shadow:0 0 0 3px rgba(34,197,94,.2);flex:none}
+.statuschip.air .dot{background:var(--sky);box-shadow:0 0 0 3px rgba(86,174,224,.22)}
+.statuschip.aog{border-color:rgba(224,82,82,.6)}
+.statuschip.aog .dot{background:var(--red);box-shadow:0 0 0 3px rgba(224,82,82,.25);animation:blink 1s steps(2) infinite}
+.statuschip.swap .dot{background:var(--amber);box-shadow:0 0 0 3px rgba(227,127,48,.22)}
+.statuschip .chev{width:13px;height:13px;opacity:.75;flex:none;transition:transform .2s}
+.statuschip.open{border-color:rgba(227,127,48,.7)}
+.statuschip.open .chev{transform:rotate(180deg)}
+.drop{display:flex;flex-direction:column;gap:8px;padding:8px 0 6px;animation:dropdown .22s ease-out}
+.drop[hidden]{display:none}
+@keyframes dropdown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.droprow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dropbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:13.5px;font-weight:600}
+.dropbtn svg{width:15px;height:15px}
+.dropbtn.ops,.dropbtn.tour{border-color:rgba(227,127,48,.6);color:var(--ambertext);background:rgba(227,127,48,.14)}
+.dropstatus{display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px;border-radius:12px;background:rgba(11,58,90,.55);font-size:12.5px;color:var(--muted)}
+.dropstatus b{margin-left:auto;color:var(--ice);font-weight:600}
+.dropstatus .st{color:var(--greentext)}
+.dropstatus.aog .st{color:var(--redtext)}
+.dropstatus .dot{width:8px;height:8px;border-radius:50%;background:var(--greentext)}
+.droplabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 2px}
+.droproles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.droprole{min-height:52px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600}
+.droprole svg{width:19px;height:19px}
+.droprole.on{color:var(--ambertext);border-color:rgba(227,127,48,.7);background:rgba(227,127,48,.12)}
+
+/* v1.1.0 · top-docked narrator */
+.narrator{margin:6px 10px 2px;padding:7px 10px 8px;border-radius:16px}
+.ncap{font-size:13.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nctrls{gap:5px;margin-top:6px;flex-wrap:nowrap}
+.nbtn{min-height:44px;padding:0 8px;font-size:12px}
+.nbtn.voice{flex:none;padding:0 8px;white-space:nowrap}
+.nspeed{display:flex;gap:4px;margin:0 0 0 auto;align-items:center;flex:none}
+.nbtn.spd{min-width:44px;padding:0 6px;flex:none}
+
+/* v1.1.0 · compact toast */
+.toast{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--sab) + 72px);max-width:calc(100% - 32px);width:max-content;border-radius:999px;padding:8px 14px;font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:15}
+
+.nctrls{flex-wrap:wrap}
+.nspeed{margin-left:0;flex:1 1 100%;}
+.nbtn.spd{flex:1}
+.nctrls .nbtn.primary{flex:1}
+
+/* toast docked at top so it never covers action buttons near the bottom nav */
+.toast{top:calc(var(--sat) + 58px);bottom:auto;pointer-events:none}
+.phone.touring .toast{top:auto;bottom:calc(var(--sab) + 72px)}
