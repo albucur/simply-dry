@@ -377,7 +377,7 @@
       "</div>" +
       '<div class="quote" data-testid="mission-quote">' +
       '<div class="qrow"><span>Occupied hours</span><span>13.6 × $5,875</span></div>' +
-      '<div class="qrow"><span>Ferry / Repositioning</span><span class="zero">$0 Ferry / Repositioning</span></div>' +
+      '<div class="qrow"><span>Ferry / Repositioning billed to owner</span><span class="zero">$0</span></div><div class="zerobadge" data-testid="zero-ferry">$0 Ferry / Repositioning</div>' +
       '<div class="qrow total"><span>Occupied-hour quote</span><span data-testid="mission-total">$79,900</span></div>' +
       "</div>" +
       verdictHtml("Simply Dry", locked ? "Tail A6-WR3 locked. Dispatch, your EA, and the Program CFO have the booking live." : "Feasible. Lock A6-WR3 and Dispatch will run the four readiness checks.", locked ? "good" : "") +

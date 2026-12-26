@@ -74,7 +74,7 @@ button{cursor:pointer;border:0;background:none}
 .cmd.listening{border-color:var(--amber);box-shadow:0 0 0 4px rgba(227,127,48,.16),0 0 26px rgba(227,127,48,.3)}
 .cmdtext{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .cmdlabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ambertext);font-weight:600}
-.cmd input{width:100%;text-overflow:ellipsis;background:transparent;border:0;outline:none;color:var(--ice);font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.3;padding:4px 0}
+.cmd input{width:100%;min-height:44px;text-overflow:ellipsis;background:transparent;border:0;outline:none;color:var(--ice);font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.3;padding:4px 0}
 .cmd input::placeholder{color:#A9C3D8;opacity:1}
 .cmdgo{width:44px;height:44px;border-radius:50%;display:none;align-items:center;justify-content:center;color:var(--ambertext);border:1px solid var(--line);flex:none}
 .cmdgo.show{display:flex}
@@ -250,3 +250,8 @@ h3.sub{font-family:var(--serif);font-weight:400;font-size:18px;line-height:1.25;
 @keyframes spotpulse{0%,100%{box-shadow:0 0 0 3px rgba(227,127,48,.28)}50%{box-shadow:0 0 0 8px rgba(227,127,48,.08)}}
 .tourdone{font-family:var(--serif);font-size:17px;color:var(--ambertext)}
 @media (prefers-reduced-motion:reduce){.spot,.pill.aog .dot{animation:none}}
+
+.zerobadge{margin-top:7px;display:inline-flex;align-items:center;min-height:28px;padding:3px 10px;border-radius:9px;background:rgba(10,138,75,.28);color:#5BE39A;font-weight:700;font-size:13px;white-space:nowrap}
+.card{padding:14px}
+.checks{gap:6px}
+.check{padding:8px 10px}
