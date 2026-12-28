@@ -52,7 +52,7 @@ No build step and no dependencies. Serve the folder over HTTP to run it locally.
 
 ## Cloudflare hosting
 
-The Cloudflare copy is built outside this repository in `/workspace/simply-dry-cf/`. `build-worker.mjs` embeds the six public app files into a self-contained `worker.js`, which is deployed as the Worker `simply-dry` on routes `legion-air.com/simply-dry`, `legion-air.com/simply-dry/*`, `www.legion-air.com/simply-dry`, and `www.legion-air.com/simply-dry/*`. DNS, SSL, email routing, the root website, and other Workers are not touched. To release an update, copy the public files into `public/`, run `node build-worker.mjs`, and redeploy the Worker.
+The Cloudflare copy is built outside this repository in `/workspace/simply-dry-cf/`. `build-worker.mjs` embeds the six public app files into a self-contained `worker.js`, which is deployed as the Worker `simply-dry` on routes `legion-air.com/simply-dry`, `legion-air.com/simply-dry/*`, `www.legion-air.com/simply-dry`, and `www.legion-air.com/simply-dry/*`, plus `legion-air.com/simply-dry*` and `www.legion-air.com/simply-dry*` so that `/simply-dry?query` also reaches the Worker (Cloudflare does not match a query string on an exact route). The Worker itself answers 404 for any path outside `/simply-dry` and `/simply-dry/`. DNS, SSL, email routing, the root website, and other Workers are not touched. To release an update, copy the public files into `public/`, run `node build-worker.mjs`, and redeploy the Worker.
 
 ## Design
 

@@ -1,7 +1,7 @@
 # Simply Dry Status
 
 - **Current version:** v1.1.1
-- **State:** QA passed locally, pending Cloudflare publish
+- **State:** Published
 - **Live URL:** https://legion-air.com/simply-dry/ (Cloudflare Worker `simply-dry`)
 - **Previous host:** https://albucur.github.io/simply-dry/ (GitHub Pages, unchanged by this release)
 - **Repository:** https://github.com/albucur/simply-dry
@@ -38,6 +38,8 @@
 | GitHub Pages publish | Published |
 
 ## QA gate
+
+- v1.1.1: automated Playwright suite plus Cloudflare hosting checks, 167 of 167 passed locally (wrangler dev) and 167 of 167 against https://legion-air.com/simply-dry/. The only console message was the browser's expected network error during the deliberate offline reload test. Live iPhone contact sheet reviewed across all four roles.
 
 - Automated Playwright suite: 147 of 147 checks passed locally and against the live site, including the tap-to-drop header, top narrator, Voice toggle, word-by-word typing, compact toasts, and the 0.75x / 1x / 1.25x speed controls.
 - Zero em dashes across all files.
