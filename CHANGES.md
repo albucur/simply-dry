@@ -1,5 +1,14 @@
 # Simply Dry Changes
 
+## v1.1.1
+
+- Republished the demo on Cloudflare at https://legion-air.com/simply-dry/ so it stays available when the GitHub repository is made private.
+- New dedicated Worker `simply-dry` with path-specific routes legion-air.com/simply-dry and legion-air.com/simply-dry/*, plus the same www routes, which redirect to the apex domain.
+- /simply-dry redirects (301) to /simply-dry/ so relative asset, manifest, and service worker paths resolve correctly.
+- The Worker embeds only the six public app files (index.html, styles.css, app.js, manifest.json, sw.js, icon.svg). It uses no KV, no storage, and no origin fetch, and returns 404 for docs, .git, and any other path.
+- HTML, sw.js, and manifest.json are sent with Cache-Control: no-cache so new releases reach installed phones promptly.
+- No app behavior changes. Version strings and the service worker cache move to v1.1.1 (`simply-dry-v1.1.1`).
+
 ## v1.1.0
 
 - Razor-thin single-line top bar replaces the permanent two-row header: Simply Dry logo plus a compact aircraft and role chip. Tapping it drops down Call Ops, Tour, Demo, the active tail status, and the role switcher, then tucks back out of the way.

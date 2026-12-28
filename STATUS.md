@@ -1,10 +1,23 @@
 # Simply Dry Status
 
-- **Current version:** v1.1.0
-- **State:** Published
-- **Live URL:** https://albucur.github.io/simply-dry/
+- **Current version:** v1.1.1
+- **State:** QA passed locally, pending Cloudflare publish
+- **Live URL:** https://legion-air.com/simply-dry/ (Cloudflare Worker `simply-dry`)
+- **Previous host:** https://albucur.github.io/simply-dry/ (GitHub Pages, unchanged by this release)
 - **Repository:** https://github.com/albucur/simply-dry
 - **Visual direction:** Earth2Earth / Wadi Rum
+
+## v1.1.1 scope
+
+| Area | Status |
+| --- | --- |
+| Dedicated Cloudflare Worker `simply-dry` serving the app at legion-air.com/simply-dry/ | Done |
+| Path routes only: legion-air.com/simply-dry and legion-air.com/simply-dry/* (plus www redirect to apex) | Done |
+| /simply-dry redirects 301 to /simply-dry/ | Done |
+| Self-contained Worker with embedded public files, no KV reads or writes | Done |
+| Only public app files served; docs, .git, and Worker source return 404 | Done |
+| Manifest start_url / scope and service worker scope resolve under /simply-dry/ | Done |
+| PWA service worker cache `simply-dry-v1.1.1` | Done |
 
 ## v1.1.0 scope
 
@@ -21,7 +34,7 @@
 | Slim top-docked tour narrator (Pause, Next, Stop, Voice, speed) and compact top toasts | Done |
 | Visible word-by-word prompt typing with scroll-into-view, amber spotlight, wrapping, and hold before send | Done |
 | Optional Voice narration toggle synced to tour speed | Done |
-| PWA service worker cache `simply-dry-v1.1.0` | Done |
+| PWA service worker cache `simply-dry-v1.1.0` | Superseded by v1.1.1 |
 | GitHub Pages publish | Published |
 
 ## QA gate

@@ -21,3 +21,8 @@
 
 - Header chip truncated longer tail statuses (for example "A6-WR3 · Locked · Dis..."). The chip now shows the aircraft and role only, and the live tail status stays on the chip dot and in the drop panel.
 - Tour typing scrolled the prompt sideways, cutting the start of the request mid-word. The prompt box now wraps onto a second line so the full typed request stays visible.
+
+## Hosting notes for v1.1.1
+
+- https://legion-air.com/ and https://www.legion-air.com/ returned Cloudflare error 525 (origin SSL handshake failed) before this release; plain HTTP serves the GoDaddy parked-domain lander. The Simply Dry Worker answers at the edge and does not depend on the origin, but the root website over HTTPS needs a separate fix.
+- If an installed home-screen copy was added from GitHub Pages, it stays tied to that address. Add the Legion Air address to the home screen again after GitHub is made private.

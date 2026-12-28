@@ -1,8 +1,8 @@
-/* Simply Dry v1.1.0 by Wadi Rum Charters · fractional owner and fleet ops demo app, no dependencies */
+/* Simply Dry v1.1.1 by Wadi Rum Charters · fractional owner and fleet ops demo app, no dependencies */
 (function () {
   "use strict";
 
-  var VERSION = "1.1.0";
+  var VERSION = "1.1.1";
   var STORE_KEY = "simply-dry-state-v1.1";
   var RATE = 5875;
   var LONDON_HOURS = 13.6;

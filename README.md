@@ -2,11 +2,13 @@
 
 Simply Dry is the Wadi Rum Charters fractional aviation owner and fleet ops demo app. A 1/8th share owner says or types a request in plain English, and Simply Dry turns it into a Mission & Interchange Brief, a Peak-Day Recovery Guarantee, or an Open-Ledger statement. Dispatch, the Family Office EA, and the Program CFO all share one live state.
 
-Live demo: https://albucur.github.io/simply-dry/
+Live demo: https://legion-air.com/simply-dry/ (Cloudflare Worker `simply-dry`)
+
+Previous host: https://albucur.github.io/simply-dry/ (GitHub Pages)
 
 ## Version
 
-v1.1.0 · Earth2Earth / Wadi Rum palette · iPhone-first installable PWA · zero dependencies.
+v1.1.1 · Earth2Earth / Wadi Rum palette · iPhone-first installable PWA · zero dependencies.
 
 ## Program facts used in the demo
 
@@ -42,11 +44,15 @@ All roles share one reactive state stored in the browser's localStorage.
 | `styles.css` | Earth2Earth design system and iPhone-first layout |
 | `app.js` | State store, prompt parser, four role views, demo controls, Demo It For Me tour |
 | `manifest.json` | PWA manifest |
-| `sw.js` | Service worker, cache `simply-dry-v1.1.0` |
+| `sw.js` | Service worker, cache `simply-dry-v1.1.1` |
 | `icon.svg` | App icon with the Simply Dry swoosh |
 | `STATUS.md`, `CHANGES.md`, `PATCH-LIST.md` | Living release docs |
 
 No build step and no dependencies. Serve the folder over HTTP to run it locally.
+
+## Cloudflare hosting
+
+The Cloudflare copy is built outside this repository in `/workspace/simply-dry-cf/`. `build-worker.mjs` embeds the six public app files into a self-contained `worker.js`, which is deployed as the Worker `simply-dry` on routes `legion-air.com/simply-dry`, `legion-air.com/simply-dry/*`, `www.legion-air.com/simply-dry`, and `www.legion-air.com/simply-dry/*`. DNS, SSL, email routing, the root website, and other Workers are not touched. To release an update, copy the public files into `public/`, run `node build-worker.mjs`, and redeploy the Worker.
 
 ## Design
 
